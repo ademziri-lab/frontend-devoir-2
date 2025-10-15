@@ -1,0 +1,33 @@
+<div class="container">
+     <div class="col-sm-4 col-md-4 col-lg-4 mb-4"> 
+    <app-update-maison [maisonEdition]="updatedmaison" 
+    [ajout]="ajout"
+    
+    (maisonEditionUpdated)="maisonEditionUpdated($event)"  ></app-update-maison>
+    </div>
+
+
+
+
+  <div class="card shadow mb-4"> 
+    <div class="card-body"> 
+      <table class="table table-striped"> 
+        <thead> 
+          <tr> <th>Id</th><th>Nom de la Maison d'Édition</th> </tr> 
+        </thead> 
+        @for(maison of maisonEdition; track maison.idMaison) 
+        { 
+          <tbody> 
+            <tr> 
+              <td>{{maison.idMaison}}</td> 
+              <td>{{maison.nomMaison}}</td> 
+              <td><a class="btn btn-success"  (click)="updatemaison(maison)">Editer</a></td> 
+
+
+            </tr> 
+          </tbody> 
+        } 
+      </table> 
+    </div> 
+  </div> 
+</div>

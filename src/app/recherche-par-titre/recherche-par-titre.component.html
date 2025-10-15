@@ -1,0 +1,65 @@
+<div class="container"> 
+
+
+   
+     <form class="form-inline">      
+  <div class="form-group mx-sm-3 mb-2 mt-2"> 
+    <label>Titre du livre en tapant</label> 
+    <input 
+      class="form-control"  
+      #searchTerm (keyup)="onKeyUp(searchTerm.value)"
+      placeholder="Tapez un titre..."
+    > 
+  </div> 
+</form>
+
+
+
+
+</div>
+
+
+
+
+    
+  <div class="card shadow mb-4">                    
+    <div class="card-body">  
+     <table class="table table-striped"> 
+
+            <thead> 
+               <tr> 
+                        <th scope="col">#</th>
+                     <th scope="col">ID</th> 
+                     <th scope="col">Titre</th> 
+                     <th scope="col">Auteur</th> 
+                     <th scope="col">Prix</th> 
+                     <th scope="col">Date de Publication</th>
+                        <th scope="col">Maison d'Edition</th>
+               
+              </tr> 
+             </thead>  
+   @for (livre of Livres ; track livre.idLivre; let index = $index; let nbr = $count) 
+   
+
+                { 
+
+                <tbody> 
+                    <tr> 
+                        <td>{{index+1}}</td>
+                        <td>{{livre.idLivre}}</td>
+                        <td>{{livre.titre}}</td>
+                        <td>{{livre.auteur}}</td>
+                        <td>{{livre.prix}}</td>
+                        <td>{{livre.datePublication | date:'dd/MM/yyyy' }}</td>
+                        <td>{{livre.maisonEdition?.nomMaison}}</td>
+                         
+
+                    </tr> 
+                </tbody> 
+                } 
+                @empty {
+                    <h1> aucun livre trouve </h1>
+                }
+          </table> 
+    </div> 
+  </div> 

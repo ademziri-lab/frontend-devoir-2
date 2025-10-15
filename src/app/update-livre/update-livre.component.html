@@ -1,0 +1,47 @@
+<div class="container"> 
+  <div> 
+    <h2>Modifier un Livre :</h2>              
+  </div> 
+  <form>          
+    <div hidden class="col-sm-2 col-md-2 col-lg-2"> 
+      <label>ID Livre</label>
+      <input type="text" [(ngModel)]="currentLivre.idLivre" name="idLivre" class="form-control"> 
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4"> 
+      <label>Titre</label> 
+      <input type="text" [(ngModel)]="currentLivre.titre" name="titre" class="form-control"> 
+    </div> 
+
+    <div class="col-sm-4 col-md-4 col-lg-4"> 
+      <label>Auteur</label> 
+      <input type="text" [(ngModel)]="currentLivre.auteur" name="auteur" class="form-control"> 
+    </div> 
+
+    <div class="col-sm-2 col-md-2 col-lg-2"> 
+      <label>Prix</label> 
+      <input type="number" [(ngModel)]="currentLivre.prix" name="prix" class="form-control"> 
+    </div> 
+
+    <div class="col-sm-4 col-md-4 col-lg-4"> 
+      <label>Date de publication</label> 
+      <input type="date" 
+             [ngModel]="currentLivre.datePublication | date: 'yyyy-MM-dd'" 
+             (ngModelChange)="currentLivre.datePublication = $event" 
+             name="datePublication" class="form-control"> 
+    </div> 
+
+     <div class="col-sm-4 col-md-4 col-lg-4"> 
+      <label>Maison d'edition</label>
+      <select class="form-control form-control-lg" id="idMaison" name="idMaison" [(ngModel)]="updatedIdMaison" > 
+        @for(maison of maisonEditions; track maison.idMaison) {
+          <option [value]="maison.idMaison">{{maison.nomMaison}}</option>
+        }
+        </select>
+    </div>
+     
+    <div class="mt-2"> 
+      <button type="submit" (click)="updateLivre()" class="btn btn-success">Modifier</button> 
+    </div>   
+  </form> 
+</div>

@@ -1,0 +1,34 @@
+<form> 
+  <div [hidden]="ajout" >  
+    <label>ID Maison d'Édition</label> 
+    <input 
+      type="text" 
+      [readonly]="!ajout"
+      [(ngModel)]="maisonEdition.idMaison" 
+      name="idMaisonEdition" 
+      class="form-control w-25"
+    > 
+  </div> 
+
+  <div> 
+    <label>Nom Maison d'Édition</label> 
+    <input 
+      type="text" 
+      [(ngModel)]="maisonEdition.nomMaison" 
+      name="nomMaisonEdition" 
+      class="form-control" 
+      placeholder="Entrez un nom de maison d'édition..."
+    > 
+  </div> 
+
+  <div class="mt-2"> 
+    <button 
+      type="submit" 
+      [disabled]="!maisonEdition.nomMaison" 
+      class="btn btn-success"     
+      (click)="saveMaisonEdition()"
+    >
+      {{ajout ? 'Ajouter' : 'Modifier'}} 
+    </button> 
+  </div> 
+</form>

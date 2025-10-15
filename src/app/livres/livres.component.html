@@ -1,0 +1,47 @@
+<div class="container"> 
+  <div class="card shadow mb-4">                    
+    <div class="card-body">  
+     <table class="table table-striped"> 
+       
+            <thead> 
+               <tr> 
+                        <th scope="col">#</th>
+                     <th scope="col">ID</th> 
+                     <th scope="col">Titre</th> 
+                     <th scope="col">Auteur</th> 
+                     <th scope="col">Prix</th> 
+                     <th scope="col">Date de Publication</th>
+                        <th scope="col">Maison d'Edition</th>
+               
+              </tr> 
+             </thead>  
+   @for (livre of livres; track livre.idLivre; let index = $index; let nbr = $count) 
+   
+
+                { 
+
+                <tbody> 
+                    <tr> 
+                        <td>{{index+1}}</td>
+                        <td>{{livre.idLivre}}</td>
+                        <td>{{livre.titre}}</td>
+                        <td>{{livre.auteur}}</td>
+                        <td>{{livre.prix}}</td>
+                        <td>{{livre.datePublication | date:'dd/MM/yyyy' }}</td>
+                        <td>{{livre.maisonEdition?.nomMaison}}</td>
+                        @if(authService.isAdmin()) { 
+                        <td><a class="btn btn-success" [routerLink]="['/updateLivre',livre.idLivre]">Modifier</a></td> 
+
+                        <td><a class="btn btn-danger" (click)="supprimerLivre(livre)">Supprimer</a></td>  
+
+                        }
+                    </tr> 
+                </tbody> 
+                } 
+                @empty {
+                    <h1> aucun livre trouve </h1>
+                }
+          </table> 
+    </div> 
+  </div> 
+</div> 
